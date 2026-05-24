@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shape360 | Teste Personalizado de Hipertrofia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#0b0b0d;
+      --card:#151519;
+      --soft:#1d1d24;
+      --primary:#00ff9d;
+      --secondary:#7b61ff;
+      --text:#ffffff;
+      --muted:#b8b8c2;
+      --danger:#ff4d4d;
+      --gradient:linear-gradient(135deg,#00ff9d,#7b61ff);
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Plus Jakarta Sans',sans-serif;
+      overflow-x:hidden;
+    }
+
+    section{
+      padding:90px 8%;
+      position:relative;
+    }
+
+    h1,h2,h3{
+      line-height:1;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .sticky{
+      position:fixed;
+      top:0;
+      width:100%;
+      backdrop-filter:blur(14px);
+      background:rgba(0,0,0,0.55);
+      z-index:999;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 8%;
+    }
+
+    .logo{
+      font-family:'Bebas Neue',sans-serif;
+      letter-spacing:2px;
+      font-size:34px;
+      color:var(--primary);
+    }
+
+    .btn{
+      background:var(--gradient);
+      color:#000;
+      font-weight:800;
+      padding:16px 28px;
+      border:none;
+      border-radius:18px;
+      cursor:pointer;
+      transition:.3s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      box-shadow:0 12px 35px rgba(0,255,157,0.18);
+    }
+
+    .btn:hover{
+      transform:translateY(-3px) scale(1.02);
+      box-shadow:0 18px 40px rgba(123,97,255,0.25);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .tag{
+      display:inline-flex;
+      padding:10px 18px;
+      background:rgba(0,255,157,0.1);
+      border:1px solid rgba(0,255,157,0.3);
+      border-radius:999px;
+      color:var(--primary);
+      margin-bottom:24px;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .hero h1{
+      font-size:clamp(48px,7vw,92px);
+      font-family:'Bebas Neue',sans-serif;
+      letter-spacing:1px;
+      margin-bottom:24px;
+    }
+
+    .highlight{
+      background:var(--gradient);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:20px;
+      line-height:1.7;
+      margin-bottom:35px;
+      max-width:650px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-bottom:30px;
+    }
+
+    .ghost{
+      background:transparent;
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:none;
+    }
+
+    .stats{
+      display:flex;
+      gap:28px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:28px;
+      color:var(--primary);
+    }
+
+    .hero-card{
+      background:linear-gradient(180deg,#1c1c25,#0f0f14);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:32px;
+      padding:32px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:'';
+      position:absolute;
+      width:240px;
+      height:240px;
+      background:rgba(0,255,157,0.14);
+      border-radius:50%;
+      filter:blur(60px);
+      top:-80px;
+      right:-60px;
+    }
+
+    .meter{
+      height:16px;
+      width:100%;
+      background:#262631;
+      border-radius:999px;
+      overflow:hidden;
+      margin:18px 0 30px;
+    }
+
+    .meter-fill{
+      width:83%;
+      height:100%;
+      background:var(--gradient);
+      animation:load 2s ease forwards;
+    }
+
+    @keyframes load{
+      from{width:0}
+      to{width:83%}
+    }
+
+    .checklist{
+      display:grid;
+      gap:16px;
+      margin-top:20px;
+    }
+
+    .check{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      padding:16px;
+      border-radius:18px;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+
+    .check span{
+      color:var(--primary);
+      font-weight:800;
+    }
+
+    .section-title{
+      font-size:clamp(36px,5vw,70px);
+      font-family:'Bebas Neue',sans-serif;
+      margin-bottom:20px;
+      text-align:center;
+    }
+
+    .section-sub{
+      text-align:center;
+      color:var(--muted);
+      max-width:760px;
+      margin:0 auto 50px;
+      line-height:1.7;
+      font-size:18px;
+    }
+
+    .pain-grid,
+    .solution-grid,
+    .proof-grid,
+    .offer-grid,
+    .compare-grid,
+    .faq{
+      display:grid;
+      gap:24px;
+    }
+
+    .pain-grid{
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:28px;
+      padding:30px;
+      transition:.35s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(0,255,157,0.3);
+    }
+
+    .icon{
+      width:64px;
+      height:64px;
+      border-radius:18px;
+      background:rgba(0,255,157,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:20px;
+      font-size:28px;
+    }
+
+    .card h3{
+      font-size:24px;
+      margin-bottom:12px;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .solution-grid{
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    }
+
+    .proof-grid{
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    }
+
+    .testimonial{
+      position:relative;
+    }
+
+    .stars{
+      color:#ffd43b;
+      margin-bottom:16px;
+      font-size:18px;
+    }
+
+    .user{
+      margin-top:20px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .avatar{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:var(--gradient);
+    }
+
+    .numbers{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .number-box{
+      background:linear-gradient(180deg,#16161d,#111116);
+      border-radius:24px;
+      padding:28px;
+      text-align:center;
+    }
+
+    .number-box h3{
+      font-size:48px;
+      color:var(--primary);
+      margin-bottom:10px;
+    }
+
+    .offer{
+      background:linear-gradient(135deg,#17171f,#0e0e13);
+      border-radius:36px;
+      padding:50px;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .offer-grid{
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+    }
+
+    .price{
+      font-size:72px;
+      font-family:'Bebas Neue',sans-serif;
+      color:var(--primary);
+      margin:14px 0;
+    }
+
+    .mini{
+      color:var(--muted);
+      margin-bottom:25px;
+    }
+
+    .bonus{
+      display:flex;
+      gap:14px;
+      margin-bottom:18px;
+      align-items:center;
+    }
+
+    .progress-wrap{
+      margin-top:24px;
+    }
+
+    .progress-bar{
+      height:16px;
+      background:#2b2b35;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+
+    .progress{
+      width:72%;
+      height:100%;
+      background:var(--gradient);
+    }
+
+    .compare-grid{
+      grid-template-columns:1fr 1fr;
+      margin-top:30px;
+    }
+
+    .bad{
+      border:1px solid rgba(255,77,77,0.2);
+    }
+
+    .good{
+      border:1px solid rgba(0,255,157,0.25);
+    }
+
+    .faq{
+      max-width:900px;
+      margin:auto;
+    }
+
+    details{
+      background:var(--card);
+      border-radius:22px;
+      padding:24px;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    summary{
+      cursor:pointer;
+      font-size:20px;
+      font-weight:700;
+      list-style:none;
+    }
+
+    details p{
+      margin-top:16px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .final-cta{
+      text-align:center;
+      background:radial-gradient(circle at center,rgba(0,255,157,0.12),transparent 60%);
+    }
+
+    .timer{
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      margin:35px 0;
+      flex-wrap:wrap;
+    }
+
+    .time-box{
+      width:110px;
+      height:110px;
+      border-radius:26px;
+      background:var(--card);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .time-box strong{
+      font-size:42px;
+      color:var(--primary);
+    }
+
+    footer{
+      padding:40px 8%;
+      border-top:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      text-align:center;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(40px);
+      transition:all .8s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:900px){
+      .hero-grid,
+      .offer-grid,
+      .compare-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding-top:140px;
+      }
+
+      .nav{
+        padding:16px 5%;
+      }
+
+      section{
+        padding:80px 5%;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .offer{
+        padding:32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky">
+    <div class="nav">
+      <div class="logo">SHAPE360</div>
+      <a href="#oferta" class="btn">Quero meu plano personalizado</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="reveal">
+        <div class="tag">🔥 Teste inteligente + plano personalizado</div>
+
+        <h1>
+          Ganhe massa muscular de forma <span class="highlight">mais rápida</span>
+          em até 90 dias sem copiar treino de influencer
+        </h1>
+
+        <p>
+          Descubra exatamente o que está travando seu shape através de um teste personalizado que monta treino, alimentação e estratégia baseada no seu corpo, rotina e objetivo.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#oferta" class="btn">Fazer meu teste agora</a>
+          <a href="#prova" class="btn ghost">Ver resultados reais</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>+12 mil</strong>
+            alunos avaliados
+          </div>
+
+          <div class="stat">
+            <strong>91%</strong>
+            perceberam resultado
+          </div>
+
+          <div class="stat">
+            <strong>7 min</strong>
+            para completar o teste
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <h3 style="font-size:32px;margin-bottom:14px;">Seu potencial de hipertrofia</h3>
+        <p style="color:var(--muted);line-height:1.7;">
+          Nosso teste identifica seus erros ocultos de treino, recuperação e dieta.
+        </p>
+
+        <div class="meter">
+          <div class="meter-fill"></div>
+        </div>
+
+        <div class="checklist">
+          <div class="check">
+            <span>✔</span>
+            <div>
+              <strong>Treino adaptado ao seu nível</strong>
+              <p style="color:var(--muted);margin-top:6px;">Nada genérico ou copiado da internet.</p>
+            </div>
+          </div>
+
+          <div class="check">
+            <span>✔</span>
+            <div>
+              <strong>Dieta realista pra sua rotina</strong>
+              <p style="color:var(--muted);margin-top:6px;">Sem passar fome ou viver de frango seco.</p>
+            </div>
+          </div>
+
+          <div class="check">
+            <span>✔</span>
+            <div>
+              <strong>Análise do seu metabolismo</strong>
+              <p style="color:var(--muted);margin-top:6px;">Descubra por que seu corpo não responde.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title reveal">O problema NÃO é falta de esforço</h2>
+      <p class="section-sub reveal">
+        A maioria treina pesado por meses e continua com o mesmo corpo porque segue estratégias erradas para o próprio biotipo.
+      </p>
+
+      <div class="pain-grid">
+
+        <div class="card reveal">
+          <div class="icon">😤</div>
+          <h3>Treina e não cresce</h3>
+          <p>
+            Você sente que está se matando na academia mas o espelho continua igual.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🍔</div>
+          <h3>Dieta impossível</h3>
+          <p>
+            Planos alimentares irreais que ninguém consegue seguir por mais de uma semana.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">📉</div>
+          <h3>Sem evolução</h3>
+          <p>
+            Peso parado, medidas iguais e motivação indo embora aos poucos.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🤯</div>
+          <h3>Informação demais</h3>
+          <p>
+            Cada influencer fala uma coisa diferente e você nunca sabe em quem confiar.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title reveal">O Shape360 cria um caminho feito pra VOCÊ</h2>
+      <p class="section-sub reveal">
+        Em vez de seguir métodos genéricos, você recebe um plano baseado no seu corpo, metabolismo, rotina e objetivo.
+      </p>
+
+      <div class="solution-grid">
+
+        <div class="card reveal">
+          <h3>Teste inteligente de performance</h3>
+          <p>
+            O sistema analisa seu nível atual, dificuldade de ganho muscular, rotina, sono, alimentação e experiência.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <h3>Plano de treino personalizado</h3>
+          <p>
+            Você recebe uma divisão estratégica focada em hipertrofia real e progressiva.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <h3>Estratégia alimentar prática</h3>
+          <p>
+            Alimentação ajustada ao seu bolso e rotina, sem terrorismo nutricional.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <h3>Acompanhamento visual</h3>
+          <p>
+            Veja sua evolução por metas e desbloqueie novos ajustes conforme evolui.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="prova">
+    <div class="container">
+      <h2 class="section-title reveal">Resultados que falam por si</h2>
+      <p class="section-sub reveal">
+        Pessoas comuns que finalmente começaram a ver resultado com estratégia certa.
+      </p>
+
+      <div class="proof-grid">
+
+        <div class="card testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Treinava há 2 anos sem mudar o corpo. Em 8 semanas comecei a ganhar volume de verdade.”
+          </p>
+
+          <div class="user">
+            <div class="avatar"></div>
+            <div>
+              <strong>Lucas Andrade</strong>
+              <small style="color:var(--muted);">+6kg ganhos</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <p>
+            “O teste mostrou erros que eu nem imaginava. Parei de perder tempo com treino aleatório.”
+          </p>
+
+          <div class="user">
+            <div class="avatar"></div>
+            <div>
+              <strong>Camila Rocha</strong>
+              <small style="color:var(--muted);">Shape definido</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Finalmente um plano que encaixa na vida real. Consigo seguir sem sofrer.”
+          </p>
+
+          <div class="user">
+            <div class="avatar"></div>
+            <div>
+              <strong>Bruno Lima</strong>
+              <small style="color:var(--muted);">-9% gordura</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="numbers">
+        <div class="number-box reveal">
+          <h3>12k+</h3>
+          <p>testes concluídos</p>
+        </div>
+
+        <div class="number-box reveal">
+          <h3>91%</h3>
+          <p>relataram evolução física</p>
+        </div>
+
+        <div class="number-box reveal">
+          <h3>4.9/5</h3>
+          <p>avaliação média dos alunos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container compare-grid">
+
+      <div class="card bad reveal">
+        <h3 style="margin-bottom:20px;color:var(--danger);">Sem estratégia personalizada</h3>
+
+        <p style="margin-bottom:14px;">❌ Copia treino da internet</p>
+        <p style="margin-bottom:14px;">❌ Não entende o próprio corpo</p>
+        <p style="margin-bottom:14px;">❌ Fica meses sem evolução</p>
+        <p>❌ Vive desmotivado</p>
+      </div>
+
+      <div class="card good reveal">
+        <h3 style="margin-bottom:20px;color:var(--primary);">Com Shape360</h3>
+
+        <p style="margin-bottom:14px;">✔ Estratégia feita pro seu objetivo</p>
+        <p style="margin-bottom:14px;">✔ Evolução previsível</p>
+        <p style="margin-bottom:14px;">✔ Mais resultado com menos tentativa e erro</p>
+        <p>✔ Clareza total do que fazer</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="oferta">
+    <div class="container offer reveal">
+
+      <div class="offer-grid">
+
+        <div>
+          <h2 class="section-title" style="text-align:left;margin-bottom:20px;">
+            Comece seu teste personalizado hoje
+          </h2>
+
+          <p class="mini">
+            Acesso imediato ao diagnóstico + plano personalizado de treino e alimentação.
+          </p>
+
+          <div class="bonus">
+            <span>🎁</span>
+            <p>Bônus 1: Guia de suplementação inteligente</p>
+          </div>
+
+          <div class="bonus">
+            <span>🎁</span>
+            <p>Bônus 2: Calculadora de macros automática</p>
+          </div>
+
+          <div class="bonus">
+            <span>🎁</span>
+            <p>Bônus 3: Checklist de evolução semanal</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <small style="color:var(--primary);font-weight:700;">Oferta promocional</small>
+          <div class="price">R$47</div>
+
+          <p class="mini">
+            Pagamento único • acesso imediato
+          </p>
+
+          <a href="#" class="btn" style="width:100%;margin-bottom:22px;">
+            Quero meu plano agora
+          </a>
+
+          <p style="color:var(--muted);line-height:1.7;">
+            Garantia de 7 dias. Se achar que não faz sentido pra você, basta pedir reembolso.
+          </p>
+
+          <div class="progress-wrap">
+            <strong>72% das vagas preenchidas</strong>
+
+            <div class="progress-bar">
+              <div class="progress"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title reveal">Perguntas frequentes</h2>
+
+      <div class="faq">
+
+        <details class="reveal">
+          <summary>Serve para iniciantes?</summary>
+          <p>
+            Sim. O teste identifica seu nível e adapta toda a estratégia para iniciantes, intermediários ou avançados.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Preciso de suplementos?</summary>
+          <p>
+            Não. O foco principal é treino, alimentação e consistência. Suplementos são opcionais.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Quanto tempo leva para ver resultado?</summary>
+          <p>
+            Muitos alunos percebem diferença nas primeiras semanas quando começam a seguir algo realmente alinhado ao próprio corpo.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Posso fazer em casa?</summary>
+          <p>
+            Sim. Existem adaptações para academia ou treino em casa.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>O acesso é imediato?</summary>
+          <p>
+            Sim. Assim que concluir a compra você já pode começar seu teste personalizado.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container reveal">
+
+      <h2 class="section-title">
+        Seu shape dos próximos 90 dias começa HOJE
+      </h2>
+
+      <p class="section-sub">
+        Pare de testar métodos aleatórios e descubra exatamente o que seu corpo precisa para evoluir.
+      </p>
+
+      <div class="timer">
+        <div class="time-box">
+          <strong id="hours">12</strong>
+          <span>Horas</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">45</strong>
+          <span>Minutos</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">09</strong>
+          <span>Segundos</span>
+        </div>
+      </div>
+
+      <a href="#" class="btn" style="font-size:20px;padding:20px 36px;">
+        Quero começar meu teste personalizado
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Shape360 • Todos os direitos reservados.
+
+
+  <br>
+<span style="
+  color:#00ff9d;
+  font-weight:500;
+  letter-spacing:1px;
+  font-size:14px;
+  display:block;
+  margin-top:10px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  ">
+  by: ryadsonc
+  </span>
+
+
+  </footer>
+
+  <script>
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach((entry,index)=>{
+        if(entry.isIntersecting){
+          setTimeout(()=>{
+            entry.target.classList.add('active');
+          },index * 120)
+        }
+      })
+    },{threshold:0.12});
+
+    reveals.forEach(el=>observer.observe(el));
+
+    let totalSeconds = 45909;
+
+    function updateTimer(){
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('hours').innerText = String(hours).padStart(2,'0');
+      document.getElementById('minutes').innerText = String(minutes).padStart(2,'0');
+      document.getElementById('seconds').innerText = String(seconds).padStart(2,'0');
+
+      if(totalSeconds > 0){
+        totalSeconds--;
+      }
+    }
+
+    setInterval(updateTimer,1000);
+
+  </script>
+
+</body>
+</html>
